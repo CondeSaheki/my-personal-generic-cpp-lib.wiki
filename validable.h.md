@@ -1,8 +1,7 @@
-# Validable
-## Description
-work similar to a three valued Boolean but for any type.
+# Description
+Work similar to a three valued Boolean but for any type.
 
-## Example
+# Example
 
 ```c++
 #include "validable.h"
@@ -22,16 +21,15 @@ foo.invalidate();
 std::cout << "foo is " << foo; // is invalid
 ```
 
-## documentation
-
-### Definition
+# Definition
 
 ```c++
 template<typename _type = bool> class validable;
 ```
-### Member types
 
-- type
+# Member types
+
+## type
 #### definition
 ```c++
 validable<_type>::type
@@ -45,35 +43,35 @@ validable<unknown_type> foo;
 variable::type bar = 727;
 ```
 
-### Member functions
+# Member functions
 
-- (constructor)
-#### definition
+## (constructor)
+### definition
 ```c++
 constexpr validable();
 template<typename t> constexpr validable(const t& val);
 template<> constexpr validable(const type& val);
 ```
-#### description
+### description
 (1) default constructor;
 
-(2) construct a alidablen;
+(2) construct a validable;
 
-(3) constructor expacialization;
-#### Example
+(3) constructor expecialization;
+### Example
 ```c++
 validable foo();
 validable bar(727);
 validable fuz(true);
 ```
-- is_valid
-#### definition
+## is_valid()
+### definition
 ```c++
 constexpr bool is_valid() noexcept;
 ```
-#### description
+### description
 used to check validity
-#### Example
+### Example
 ```c++
 validable<char> bar;
 
@@ -84,15 +82,15 @@ if(bar.is_valid())
     /* ... */
 }
 ```
-- invalidate
-#### definition
+## invalidate()
+### definition
 ```c++
 void invalidate() noexcept;
 ```
-#### description
+### description
 change the state of the oject
 
-#### Example
+### Example
 ```c++
 validable foo;
 
@@ -100,15 +98,15 @@ validable foo;
 
 foo.invalidate();
 ```
-- validate
-#### definition
+## validate()
+### definition
 ```c++
 void validate() noexcept;
 ```
-#### description
+### description
 change the state of the oject
 
-#### Example
+### Example
 ```c++
 validable foo;
 
@@ -118,69 +116,69 @@ foo.validate();
 ```
 
 
-- value
-#### definition
+## value()
+### definition
 ```c++
 constexpr const type& value();
 ```
-#### description
+### description
 returns a const reference to the value;
 
-#### Example
+### Example
 ```c++
 validable<double> foo(0.27);
 auto bar = foo.value() + 727.0;
 ```
 
 
-- reference
-#### definition
+## reference()
+### definition
 ```c++
 constexpr type& reference();
 ```
-#### description
+### description
 returns a reference to the value, this should be avoided!;
-#### Example
+### Example
 ```c++
 validable<double> foo(0.27);
 foo.reference() += 727.0;
 ```
 
-- set
-#### definition
+## set()
+### definition
 ```c++
 template<typename t> void set(const t& val) noexcept;
 template<> void set(const type& val) noexcept;
 ```
-#### description
+### description
 assigning the value 
-#### Example
+### Example
 ```c++
 validable<char> foo;
 foo.set("a");
 ```
 
-- reset
-#### definition
+## reset()
+### definition
 ```c++
 void reset()
 ```
-#### description
+### description
 Reset to default, as if the object is invalidated;
-#### Example
+### Example
 ```c++
 validable foo(true);
 foo.reset();
 ```
 
-- (type)
-#### definition
+## (type)
+### definition
 ```c++
 operator type();
 ```
-#### description
+### description
 Cast to the object type;
-#### Example
+### Example
 ```c++
 validable<std::string> foo;
 auto bar = (foo::type)foo;
@@ -189,27 +187,27 @@ auto bar = (foo::type)foo;
 
 
 
-### Non-member functions
+# Non-member functions
 
-- operator<<
-#### definition
+## operator<<()
+### definition
 ```c++
 template <typename _CharT, typename type> std::basic_ostream<_CharT>& operator<<(std::basic_ostream<_CharT>& _Os, const validable<type>& _Right) noexcept;
 ```
-#### description
-#### Example
+### description
+### Example
 ```c++
 validable<int> foo;
 std::cout << foo;
 ```
-- operator>>
-#### definition
+## operator>>()
+### definition
 ```c++
 template <typename _CharT, typename type> std::basic_istream<_CharT>& operator>>(std::basic_istream<_CharT>& _Is, const validable<type>& _Right);
 ```
-#### description
+### description
 Cast to the object type;
-#### Example
+### Example
 ```c++
 validable<int> foo;
 std::cin >> foo;

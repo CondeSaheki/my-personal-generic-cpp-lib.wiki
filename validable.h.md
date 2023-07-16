@@ -1,3 +1,8 @@
+# Definition
+```c++
+template<typename _type = bool> class validable;
+```
+
 # Description
 Work similar to a three valued Boolean but for any type.
 
@@ -8,8 +13,8 @@ Work similar to a three valued Boolean but for any type.
 
 /*...*/
 
-nimiat::validable<uint64_t> foo;
-nimiat::validable<bool> bar;
+saheki::validable<uint64_t> foo;
+saheki::validable<bool> bar;
 
 foo.set(727);
 
@@ -19,12 +24,7 @@ std::cout << "bar is " << bar; // is invalid
 foo.invalidate();
 
 std::cout << "foo is " << foo; // is invalid
-```
-
-# Definition
-
-```c++
-template<typename _type = bool> class validable;
+std::cout << "foo is " << bar; // is invalid
 ```
 
 # Member types
